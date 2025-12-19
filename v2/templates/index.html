@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Room Design Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-home"></i> Room Design AI</h1>
+                <p>Transform your space with AI-powered suggestions</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Tab Navigation -->
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="room-analyzer">
+                    <i class="fas fa-image"></i> Room Analyzer
+                </button>
+                <button class="tab-btn" data-tab="chat">
+                    <i class="fas fa-comments"></i> Chat Bot
+                </button>
+            </div>
+
+            <!-- Room Analyzer Tab -->
+            <section id="room-analyzer" class="tab-content active">
+                <div class="analyzer-container">
+                    <div class="upload-section">
+                        <h2>Analyze Your Room</h2>
+                        <p>Upload a photo of your room and get AI suggestions for furniture placement and design improvements.</p>
+                        
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Drag & Drop Image Here</h3>
+                            <p>or click to browse</p>
+                            <input type="file" id="imageInput" accept="image/*" hidden>
+                        </div>
+
+                        <div id="imagePreview" class="image-preview hidden">
+                            <img id="previewImg" src="" alt="Preview">
+                            <button class="btn-clear" id="clearBtn">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+
+                        <div class="description-section">
+                            <label for="description">Optional: Describe Your Room (Budget, Style, Issues)</label>
+                            <textarea id="description" placeholder="e.g., 'Small bedroom with low budget, need storage solutions, modern style preferred'"></textarea>
+                        </div>
+
+                        <button class="btn-analyze" id="analyzeBtn">
+                            <i class="fas fa-magic"></i> Get AI Suggestions
+                        </button>
+                    </div>
+
+                    <div class="results-section">
+                        <div id="loadingSpinner" class="loading hidden">
+                            <div class="spinner"></div>
+                            <p>Analyzing your room...</p>
+                        </div>
+                        <div id="analysisResults" class="analysis-results hidden">
+                            <h3>Room Analysis & Suggestions</h3>
+                            <div id="analysisText"></div>
+                            <button class="btn-new-analysis" id="newAnalysisBtn">Analyze Another Room</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Bot Tab -->
+            <section id="chat" class="tab-content">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <h2><i class="fas fa-robot"></i> Design Assistant Chat</h2>
+                        <p>Ask questions about interior design, furniture, or room layout</p>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <div class="message-content">
+                                <p>Hello! I'm your AI design assistant. Ask me anything about interior design, furniture placement, color schemes, or room improvement. I can also analyze photos if you share them!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-section">
+                        <div class="chat-image-preview" id="chatImagePreview">
+                            <img id="chatImg" src="" alt="Selected">
+                            <button class="btn-remove-image" id="removeChatImage">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="chatInput" 
+                                placeholder="Type your question... You can also add an image"
+                                autocomplete="off"
+                            >
+                            <input type="file" id="chatImageInput" accept="image/*" hidden>
+                            <button class="btn-icon" id="attachImageBtn" title="Attach Image">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <button class="btn-send" id="sendBtn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by Google Gemini AI | Room Design Assistant v1.0</p>
+            <p class="disclaimer">Images are processed for analysis and securely handled.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
